@@ -71,8 +71,7 @@ namespace BettingSystem.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("HomeTeamId");
 
-                    b.HasIndex("StadiumId")
-                        .IsUnique();
+                    b.HasIndex("StadiumId");
 
                     b.ToTable("Matches");
                 });
@@ -387,8 +386,8 @@ namespace BettingSystem.Infrastructure.Persistence.Migrations
                         .IsRequired();
 
                     b.HasOne("BettingSystem.Domain.Models.Matches.Stadium", "Stadium")
-                        .WithOne()
-                        .HasForeignKey("BettingSystem.Domain.Models.Matches.Match", "StadiumId")
+                        .WithMany()
+                        .HasForeignKey("StadiumId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
