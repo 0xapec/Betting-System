@@ -30,20 +30,36 @@ namespace BettingSystem.Infrastructure.Persistence.Migrations
                         .HasPrecision(19, 4)
                         .HasColumnType("decimal(19,4)");
 
+                    b.Property<int?>("GamblerId")
+                        .HasColumnType("int");
+
                     b.Property<int>("MatchId")
                         .HasColumnType("int");
 
-                    b.Property<string>("UserId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
-
                     b.HasKey("Id");
+
+                    b.HasIndex("GamblerId");
 
                     b.HasIndex("MatchId");
 
-                    b.HasIndex("UserId");
-
                     b.ToTable("Bets");
+                });
+
+            modelBuilder.Entity("BettingSystem.Domain.Models.Gamblers.Gambler", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .UseIdentityColumn();
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Gamblers");
                 });
 
             modelBuilder.Entity("BettingSystem.Domain.Models.Matches.Match", b =>
@@ -156,6 +172,9 @@ namespace BettingSystem.Infrastructure.Persistence.Migrations
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("bit");
 
+                    b.Property<int?>("GamblerId")
+                        .HasColumnType("int");
+
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("bit");
 
@@ -190,6 +209,10 @@ namespace BettingSystem.Infrastructure.Persistence.Migrations
                         .HasColumnType("nvarchar(256)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("GamblerId")
+                        .IsUnique()
+                        .HasFilter("[GamblerId] IS NOT NULL");
 
                     b.HasIndex("NormalizedEmail")
                         .HasDatabaseName("EmailIndex");
@@ -335,16 +358,14 @@ namespace BettingSystem.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("BettingSystem.Domain.Models.Bets.Bet", b =>
                 {
+                    b.HasOne("BettingSystem.Domain.Models.Gamblers.Gambler", null)
+                        .WithMany("Bets")
+                        .HasForeignKey("GamblerId");
+
                     b.HasOne("BettingSystem.Domain.Models.Matches.Match", "Match")
                         .WithMany()
                         .HasForeignKey("MatchId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("BettingSystem.Infrastructure.Identity.User", null)
-                        .WithMany("Bets")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.OwnsOne("BettingSystem.Domain.Models.Bets.Prediction", "Prediction", b1 =>
@@ -452,6 +473,16 @@ namespace BettingSystem.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("BettingSystem.Infrastructure.Identity.User", b =>
+                {
+                    b.HasOne("BettingSystem.Domain.Models.Gamblers.Gambler", "Gambler")
+                        .WithOne()
+                        .HasForeignKey("BettingSystem.Infrastructure.Identity.User", "GamblerId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Gambler");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -503,14 +534,14 @@ namespace BettingSystem.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("BettingSystem.Domain.Models.Gamblers.Gambler", b =>
+                {
+                    b.Navigation("Bets");
+                });
+
             modelBuilder.Entity("BettingSystem.Domain.Models.Teams.Team", b =>
                 {
                     b.Navigation("Players");
-                });
-
-            modelBuilder.Entity("BettingSystem.Infrastructure.Identity.User", b =>
-                {
-                    b.Navigation("Bets");
                 });
 #pragma warning restore 612, 618
         }
