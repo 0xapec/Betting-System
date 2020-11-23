@@ -431,6 +431,27 @@ namespace BettingSystem.Infrastructure.Persistence.Migrations
 
                             b1.WithOwner()
                                 .HasForeignKey("MatchId");
+
+                            b1.OwnsOne("BettingSystem.Domain.Models.Matches.Status", "Status", b2 =>
+                                {
+                                    b2.Property<int>("StatisticsMatchId")
+                                        .ValueGeneratedOnAdd()
+                                        .HasColumnType("int")
+                                        .UseIdentityColumn();
+
+                                    b2.Property<int>("Value")
+                                        .HasColumnType("int");
+
+                                    b2.HasKey("StatisticsMatchId");
+
+                                    b2.ToTable("Matches");
+
+                                    b2.WithOwner()
+                                        .HasForeignKey("StatisticsMatchId");
+                                });
+
+                            b1.Navigation("Status")
+                                .IsRequired();
                         });
 
                     b.Navigation("AwayTeam");
