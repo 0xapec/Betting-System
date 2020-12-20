@@ -2,7 +2,7 @@
 {
     using Common.Models;
     using Exceptions;
-
+    
     using static Common.Models.ModelConstants.Common;
 
     public class Team : Entity<int>
@@ -17,7 +17,7 @@
         public string Name { get; private set; }
 
         private void Validate(string name)
-            => Guard.ForStringLength<InvalidTeamException>(
+            => Guard.ForStringLength<InvalidMatchException>(
                 name,
                 MinNameLength,
                 MaxNameLength,
