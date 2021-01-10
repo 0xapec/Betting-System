@@ -366,6 +366,27 @@ namespace BettingSystem.Infrastructure.Common.Persistence.Migrations
                         .HasForeignKey("TeamId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.OwnsOne("BettingSystem.Domain.Teams.Models.Position", "Position", b1 =>
+                        {
+                            b1.Property<int>("PlayerId")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("int")
+                                .UseIdentityColumn();
+
+                            b1.Property<int>("Value")
+                                .HasColumnType("int");
+
+                            b1.HasKey("PlayerId");
+
+                            b1.ToTable("Players");
+
+                            b1.WithOwner()
+                                .HasForeignKey("PlayerId");
+                        });
+
+                    b.Navigation("Position")
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("BettingSystem.Infrastructure.Common.Persistence.Models.BetData", b =>
