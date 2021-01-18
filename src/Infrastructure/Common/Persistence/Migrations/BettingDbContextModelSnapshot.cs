@@ -185,6 +185,9 @@ namespace BettingSystem.Infrastructure.Common.Persistence.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
+                    b.Property<int>("Points")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.ToTable("Teams");
