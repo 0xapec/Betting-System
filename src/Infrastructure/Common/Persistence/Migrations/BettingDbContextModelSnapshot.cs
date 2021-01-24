@@ -94,7 +94,7 @@ namespace BettingSystem.Infrastructure.Common.Persistence.Migrations
                     b.ToTable("Gamblers");
                 });
 
-            modelBuilder.Entity("BettingSystem.Infrastructure.Common.Persistence.Models.GroupData", b =>
+            modelBuilder.Entity("BettingSystem.Infrastructure.Common.Persistence.Models.LeagueData", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -106,14 +106,9 @@ namespace BettingSystem.Infrastructure.Common.Persistence.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<int>("TournamentId")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
 
-                    b.HasIndex("TournamentId");
-
-                    b.ToTable("Groups");
+                    b.ToTable("Leagues");
                 });
 
             modelBuilder.Entity("BettingSystem.Infrastructure.Common.Persistence.Models.MatchData", b =>
@@ -124,9 +119,6 @@ namespace BettingSystem.Infrastructure.Common.Persistence.Migrations
                         .UseIdentityColumn();
 
                     b.Property<int>("AwayTeamId")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("GroupId")
                         .HasColumnType("int");
 
                     b.Property<int>("HomeTeamId")
@@ -141,8 +133,6 @@ namespace BettingSystem.Infrastructure.Common.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("AwayTeamId");
-
-                    b.HasIndex("GroupId");
 
                     b.HasIndex("HomeTeamId");
 
@@ -180,6 +170,9 @@ namespace BettingSystem.Infrastructure.Common.Persistence.Migrations
                         .HasColumnType("int")
                         .UseIdentityColumn();
 
+                    b.Property<int>("LeagueId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -190,24 +183,9 @@ namespace BettingSystem.Infrastructure.Common.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("LeagueId");
+
                     b.ToTable("Teams");
-                });
-
-            modelBuilder.Entity("BettingSystem.Infrastructure.Common.Persistence.Models.TournamentData", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .UseIdentityColumn();
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Tournaments");
                 });
 
             modelBuilder.Entity("BettingSystem.Infrastructure.Identity.User", b =>
@@ -485,17 +463,6 @@ namespace BettingSystem.Infrastructure.Common.Persistence.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("BettingSystem.Infrastructure.Common.Persistence.Models.GroupData", b =>
-                {
-                    b.HasOne("BettingSystem.Infrastructure.Common.Persistence.Models.TournamentData", "Tournament")
-                        .WithMany("Groups")
-                        .HasForeignKey("TournamentId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Tournament");
-                });
-
             modelBuilder.Entity("BettingSystem.Infrastructure.Common.Persistence.Models.MatchData", b =>
                 {
                     b.HasOne("BettingSystem.Infrastructure.Common.Persistence.Models.TeamData", "AwayTeam")
@@ -503,11 +470,6 @@ namespace BettingSystem.Infrastructure.Common.Persistence.Migrations
                         .HasForeignKey("AwayTeamId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.HasOne("BettingSystem.Infrastructure.Common.Persistence.Models.GroupData", "Group")
-                        .WithMany("Matches")
-                        .HasForeignKey("GroupId")
-                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("BettingSystem.Infrastructure.Common.Persistence.Models.TeamData", "HomeTeam")
                         .WithMany()
@@ -568,8 +530,6 @@ namespace BettingSystem.Infrastructure.Common.Persistence.Migrations
 
                     b.Navigation("AwayTeam");
 
-                    b.Navigation("Group");
-
                     b.Navigation("HomeTeam");
 
                     b.Navigation("Stadium");
@@ -579,6 +539,17 @@ namespace BettingSystem.Infrastructure.Common.Persistence.Migrations
 
                     b.Navigation("Status")
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("BettingSystem.Infrastructure.Common.Persistence.Models.TeamData", b =>
+                {
+                    b.HasOne("BettingSystem.Infrastructure.Common.Persistence.Models.LeagueData", "League")
+                        .WithMany("Teams")
+                        .HasForeignKey("LeagueId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("League");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -637,9 +608,9 @@ namespace BettingSystem.Infrastructure.Common.Persistence.Migrations
                     b.Navigation("Bets");
                 });
 
-            modelBuilder.Entity("BettingSystem.Infrastructure.Common.Persistence.Models.GroupData", b =>
+            modelBuilder.Entity("BettingSystem.Infrastructure.Common.Persistence.Models.LeagueData", b =>
                 {
-                    b.Navigation("Matches");
+                    b.Navigation("Teams");
                 });
 
             modelBuilder.Entity("BettingSystem.Infrastructure.Common.Persistence.Models.MatchData", b =>
@@ -655,11 +626,6 @@ namespace BettingSystem.Infrastructure.Common.Persistence.Migrations
             modelBuilder.Entity("BettingSystem.Infrastructure.Common.Persistence.Models.TeamData", b =>
                 {
                     b.Navigation("Players");
-                });
-
-            modelBuilder.Entity("BettingSystem.Infrastructure.Common.Persistence.Models.TournamentData", b =>
-                {
-                    b.Navigation("Groups");
                 });
 #pragma warning restore 612, 618
         }
