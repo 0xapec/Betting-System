@@ -17,7 +17,7 @@ namespace BettingSystem.Infrastructure.Common.Persistence.Migrations
             modelBuilder
                 .UseIdentityColumns()
                 .HasAnnotation("Relational:MaxIdentifierLength", 128)
-                .HasAnnotation("ProductVersion", "5.0.1");
+                .HasAnnotation("ProductVersion", "5.0.2");
 
             modelBuilder.Entity("BettingSystem.Domain.Teams.Models.Player", b =>
                 {
@@ -147,11 +147,6 @@ namespace BettingSystem.Infrastructure.Common.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
                         .UseIdentityColumn();
-
-                    b.Property<string>("ImageUrl")
-                        .IsRequired()
-                        .HasMaxLength(2048)
-                        .HasColumnType("nvarchar(2048)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -538,6 +533,35 @@ namespace BettingSystem.Infrastructure.Common.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Status")
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("BettingSystem.Infrastructure.Common.Persistence.Models.StadiumData", b =>
+                {
+                    b.OwnsOne("BettingSystem.Infrastructure.Common.Persistence.Models.ImageData", "Image", b1 =>
+                        {
+                            b1.Property<int>("StadiumDataId")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("int")
+                                .UseIdentityColumn();
+
+                            b1.Property<byte[]>("OriginalContent")
+                                .IsRequired()
+                                .HasColumnType("varbinary(max)");
+
+                            b1.Property<byte[]>("ThumbnailContent")
+                                .IsRequired()
+                                .HasColumnType("varbinary(max)");
+
+                            b1.HasKey("StadiumDataId");
+
+                            b1.ToTable("Stadiums");
+
+                            b1.WithOwner()
+                                .HasForeignKey("StadiumDataId");
+                        });
+
+                    b.Navigation("Image")
                         .IsRequired();
                 });
 
