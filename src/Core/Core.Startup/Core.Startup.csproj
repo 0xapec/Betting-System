@@ -42,5 +42,4 @@
 		<ProjectReference Include="..\Core.Web\Core.Web.csproj" />
 	</ItemGroup>
 
-
 </Project>
