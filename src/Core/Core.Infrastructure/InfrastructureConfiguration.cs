@@ -1,17 +1,12 @@
 ﻿namespace BettingSystem.Infrastructure
 {
-    using System.Text;
-    using Application.Common;
-    using Betting;
     using Common;
     using Common.Configuration;
     using Competitions;
     using Matches;
-    using Microsoft.AspNetCore.Authentication.JwtBearer;
     using Microsoft.EntityFrameworkCore;
     using Microsoft.Extensions.Configuration;
     using Microsoft.Extensions.DependencyInjection;
-    using Microsoft.IdentityModel.Tokens;
     using Persistence;
     using Teams;
 
@@ -33,8 +28,6 @@
                         configuration.GetConnectionString("DefaultConnection"),
                         sqlServer => sqlServer.MigrationsAssembly(
                             typeof(BettingDbContext).Assembly.FullName)))
-                .AddScoped<IBettingDbContext>(provider => provider
-                    .GetService<BettingDbContext>()!)
                 .AddScoped<IMatchesDbContext>(provider => provider
                     .GetService<BettingDbContext>()!)
                 .AddScoped<ITeamsDbContext>(provider => provider
