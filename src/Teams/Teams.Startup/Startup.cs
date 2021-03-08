@@ -39,7 +39,8 @@ namespace BettingSystem.Startup.Teams
                 .UseAuthentication()
                 .UseAuthorization()
                 .UseEndpoints(endpoints => endpoints
-                    .MapControllers());
+                    .MapControllers())
+                .Initialize();
         }
     }
 }

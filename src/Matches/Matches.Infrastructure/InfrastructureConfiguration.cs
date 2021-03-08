@@ -1,5 +1,6 @@
 ﻿namespace BettingSystem.Infrastructure.Matches
 {
+    using Common;
     using Common.Configuration;
     using Microsoft.EntityFrameworkCore;
     using Microsoft.Extensions.Configuration;
@@ -25,6 +26,7 @@
                         sqlServer => sqlServer.MigrationsAssembly(
                             typeof(MatchesDbContext).Assembly.FullName)))
                 .AddScoped<IMatchesDbContext>(provider => provider
-                    .GetService<MatchesDbContext>()!);
+                    .GetService<MatchesDbContext>()!)
+                .AddTransient<IInitializer, MatchesDbInitializer>();
     }
 }
