@@ -3,7 +3,6 @@
     using System.Linq;
     using Common;
     using FluentAssertions;
-    using Matches.Factories;
     using Microsoft.Extensions.DependencyInjection;
     using Teams.Factories;
     using Xunit;
@@ -21,11 +20,6 @@
 
             services
                 .GetService<ITeamFactory>()
-                .Should()
-                .NotBeNull();
-
-            services
-                .GetService<IMatchFactory>()
                 .Should()
                 .NotBeNull();
         }

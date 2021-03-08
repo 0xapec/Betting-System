@@ -3,7 +3,6 @@
     using Common;
     using Common.Configuration;
     using Competitions;
-    using Matches;
     using Microsoft.EntityFrameworkCore;
     using Microsoft.Extensions.Configuration;
     using Microsoft.Extensions.DependencyInjection;
@@ -28,8 +27,6 @@
                         configuration.GetConnectionString("DefaultConnection"),
                         sqlServer => sqlServer.MigrationsAssembly(
                             typeof(BettingDbContext).Assembly.FullName)))
-                .AddScoped<IMatchesDbContext>(provider => provider
-                    .GetService<BettingDbContext>()!)
                 .AddScoped<ITeamsDbContext>(provider => provider
                     .GetService<BettingDbContext>()!)
                 .AddScoped<ICompetitionsDbContext>(provider => provider
