@@ -2,9 +2,9 @@
 {
     using System.Linq;
     using Common;
+    using Competitions.Factories;
     using FluentAssertions;
     using Microsoft.Extensions.DependencyInjection;
-    using Teams.Factories;
     using Xunit;
 
     public class DomainConfigurationSpecs
@@ -19,7 +19,7 @@
                 .BuildServiceProvider();
 
             services
-                .GetService<ITeamFactory>()
+                .GetService<ILeagueFactory>()
                 .Should()
                 .NotBeNull();
         }
