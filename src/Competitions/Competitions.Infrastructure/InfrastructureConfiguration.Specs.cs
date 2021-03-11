@@ -4,7 +4,6 @@
     using System.Reflection;
     using Application.Competitions.Leagues;
     using Common.Configuration;
-    using Common.Events;
     using FluentAssertions;
     using Microsoft.EntityFrameworkCore;
     using Microsoft.Extensions.DependencyInjection;
@@ -20,12 +19,13 @@
                 .AddDbContext<CompetitionsDbContext>(options => options
                     .UseInMemoryDatabase(Guid.NewGuid().ToString()))
                 .AddScoped<ICompetitionsDbContext>(provider => provider
-                    .GetService<CompetitionsDbContext>()!)
-                .AddTransient<IEventDispatcher, EventDispatcher>();
+                    .GetService<CompetitionsDbContext>()!);
+
+            var assembly = Assembly.GetExecutingAssembly();
 
             var services = serviceCollection
-                .AddAutoMapper(Assembly.GetCallingAssembly())
-                .AddRepositories()
+                .AddAutoMapper(assembly)
+                .AddRepositories(assembly)
                 .BuildServiceProvider();
 
             services
