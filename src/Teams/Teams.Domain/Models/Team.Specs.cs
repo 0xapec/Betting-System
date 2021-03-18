@@ -17,12 +17,12 @@
         }
 
         [Theory]
-        [InlineData("", 0)]
-        [InlineData("cs", 1)]
-        [InlineData(null, 2)]
-        public void InvalidTeamShouldThrowException(string name, int points)
+        [InlineData("")]
+        [InlineData("cs")]
+        [InlineData(null)]
+        public void InvalidTeamShouldThrowException(string name)
         {
-            Action act = () => new Team(name, points);
+            Action act = () => new Team(name);
 
             act.Should().Throw<InvalidTeamException>();
         }
