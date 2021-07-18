@@ -55,6 +55,10 @@ namespace BettingSystem.Infrastructure.Betting.Persistence.Migrations
                         .HasColumnType("int")
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
+                    b.Property<decimal>("Balance")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(50)
