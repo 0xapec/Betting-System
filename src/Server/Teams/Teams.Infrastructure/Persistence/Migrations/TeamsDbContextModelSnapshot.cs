@@ -113,18 +113,18 @@ namespace BettingSystem.Infrastructure.Teams.Persistence.Migrations
 
             modelBuilder.Entity("BettingSystem.Domain.Teams.Models.Team", b =>
                 {
-                    b.OwnsOne("BettingSystem.Domain.Common.Models.Images.Image", "Image", b1 =>
+                    b.OwnsOne("BettingSystem.Domain.Common.Models.Images.Image", "Logo", b1 =>
                         {
                             b1.Property<int>("TeamId")
                                 .ValueGeneratedOnAdd()
                                 .HasColumnType("int")
                                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                            b1.Property<byte[]>("Original")
+                            b1.Property<byte[]>("OriginalContent")
                                 .IsRequired()
                                 .HasColumnType("varbinary(max)");
 
-                            b1.Property<byte[]>("Thumbnail")
+                            b1.Property<byte[]>("ThumbnailContent")
                                 .IsRequired()
                                 .HasColumnType("varbinary(max)");
 
@@ -136,7 +136,7 @@ namespace BettingSystem.Infrastructure.Teams.Persistence.Migrations
                                 .HasForeignKey("TeamId");
                         });
 
-                    b.Navigation("Image")
+                    b.Navigation("Logo")
                         .IsRequired();
                 });
 

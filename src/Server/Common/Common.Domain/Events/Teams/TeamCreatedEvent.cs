@@ -4,18 +4,18 @@
     {
         public TeamCreatedEvent(
             string name, 
-            byte[] imageOriginal, 
-            byte[] imageThumbnail)
+            byte[] logoOriginalContent, 
+            byte[] logoThumbnailContent)
         {
             this.Name = name;
-            this.ImageOriginal = imageOriginal;
-            this.ImageThumbnail = imageThumbnail;
+            this.LogoOriginalContent = logoOriginalContent;
+            this.LogoThumbnailContent = logoThumbnailContent;
         }
 
         public string Name { get; }
 
-        public byte[] ImageOriginal { get; }
+        public byte[] LogoOriginalContent { get; }
 
-        public byte[] ImageThumbnail { get; }
+        public byte[] LogoThumbnailContent { get; }
     }
 }
