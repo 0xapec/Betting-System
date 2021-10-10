@@ -18,7 +18,10 @@
                     .CustomInstantiator(f => new League(
                         f.Random.String2(
                             MinNameLength,
-                            MaxNameLength)))
+                            MaxNameLength),
+                        new Country(f.Random.String2(
+                            MinNameLength,
+                            MaxNameLength))))
                     .Generate()
                     .SetId(1);
 
