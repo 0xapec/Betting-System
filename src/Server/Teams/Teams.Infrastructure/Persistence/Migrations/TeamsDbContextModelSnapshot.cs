@@ -16,7 +16,7 @@ namespace BettingSystem.Infrastructure.Teams.Persistence.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasAnnotation("Relational:MaxIdentifierLength", 128)
-                .HasAnnotation("ProductVersion", "5.0.9")
+                .HasAnnotation("ProductVersion", "5.0.10")
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
             modelBuilder.Entity("BettingSystem.Domain.Common.Models.Message", b =>
@@ -40,6 +40,23 @@ namespace BettingSystem.Infrastructure.Teams.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Messages");
+                });
+
+            modelBuilder.Entity("BettingSystem.Domain.Teams.Models.Coach", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Coaches");
                 });
 
             modelBuilder.Entity("BettingSystem.Domain.Teams.Models.Player", b =>
@@ -71,12 +88,17 @@ namespace BettingSystem.Infrastructure.Teams.Persistence.Migrations
                         .HasColumnType("int")
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
+                    b.Property<int>("CoachId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CoachId");
 
                     b.ToTable("Teams");
                 });
@@ -113,6 +135,12 @@ namespace BettingSystem.Infrastructure.Teams.Persistence.Migrations
 
             modelBuilder.Entity("BettingSystem.Domain.Teams.Models.Team", b =>
                 {
+                    b.HasOne("BettingSystem.Domain.Teams.Models.Coach", "Coach")
+                        .WithMany()
+                        .HasForeignKey("CoachId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.OwnsOne("BettingSystem.Domain.Common.Models.Images.Image", "Logo", b1 =>
                         {
                             b1.Property<int>("TeamId")
@@ -135,6 +163,8 @@ namespace BettingSystem.Infrastructure.Teams.Persistence.Migrations
                             b1.WithOwner()
                                 .HasForeignKey("TeamId");
                         });
+
+                    b.Navigation("Coach");
 
                     b.Navigation("Logo")
                         .IsRequired();

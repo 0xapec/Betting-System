@@ -20,7 +20,8 @@
                         f.Random.String2(
                             MinNameLength,
                             MaxNameLength),
-                        A.Dummy<Image>()))
+                        A.Dummy<Image>(),
+                        A.Dummy<Coach>()))
                     .Generate()
                     .SetId(1);
 
