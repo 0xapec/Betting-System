@@ -19,6 +19,26 @@ namespace BettingSystem.Infrastructure.Teams.Persistence.Migrations
                 .HasAnnotation("ProductVersion", "5.0.10")
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
+            modelBuilder.Entity("BettingSystem.Domain.Common.Models.Image", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<byte[]>("OriginalContent")
+                        .IsRequired()
+                        .HasColumnType("varbinary(max)");
+
+                    b.Property<byte[]>("ThumbnailContent")
+                        .IsRequired()
+                        .HasColumnType("varbinary(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Images");
+                });
+
             modelBuilder.Entity("BettingSystem.Domain.Common.Models.Message", b =>
                 {
                     b.Property<int>("Id")
@@ -91,6 +111,9 @@ namespace BettingSystem.Infrastructure.Teams.Persistence.Migrations
                     b.Property<int>("CoachId")
                         .HasColumnType("int");
 
+                    b.Property<int>("LogoId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -99,6 +122,8 @@ namespace BettingSystem.Infrastructure.Teams.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CoachId");
+
+                    b.HasIndex("LogoId");
 
                     b.ToTable("Teams");
                 });
@@ -141,33 +166,15 @@ namespace BettingSystem.Infrastructure.Teams.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.OwnsOne("BettingSystem.Domain.Common.Models.Images.Image", "Logo", b1 =>
-                        {
-                            b1.Property<int>("TeamId")
-                                .ValueGeneratedOnAdd()
-                                .HasColumnType("int")
-                                .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                            b1.Property<byte[]>("OriginalContent")
-                                .IsRequired()
-                                .HasColumnType("varbinary(max)");
-
-                            b1.Property<byte[]>("ThumbnailContent")
-                                .IsRequired()
-                                .HasColumnType("varbinary(max)");
-
-                            b1.HasKey("TeamId");
-
-                            b1.ToTable("Teams");
-
-                            b1.WithOwner()
-                                .HasForeignKey("TeamId");
-                        });
+                    b.HasOne("BettingSystem.Domain.Common.Models.Image", "Logo")
+                        .WithMany()
+                        .HasForeignKey("LogoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.Navigation("Coach");
 
-                    b.Navigation("Logo")
-                        .IsRequired();
+                    b.Navigation("Logo");
                 });
 
             modelBuilder.Entity("BettingSystem.Domain.Teams.Models.Team", b =>
