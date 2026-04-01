@@ -13,8 +13,8 @@ You don't need to install Nginx or NPM, as both are provided by Docker images.
 Then do:
 
 ```
-git clone https://github.com/0xCryptoAngel/BettingSystem.git
-cd BettingSystem\src
+git clone https://github.com/0xapec/Betting-System.git
+cd Betting-System\src
 docker-compose up --build -d
 ```
 
